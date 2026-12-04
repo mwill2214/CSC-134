@@ -128,14 +128,14 @@ const string CLEAR_SCREEN = "\033[2J\033[H";   // wipe screen, cursor to top
 */
 enum Direction { NORTH, EAST, SOUTH, WEST, NUM_DIRECTIONS };
 
-// Each room gets a number (0..11). Every room array is indexed by these.
+// Each room gets a number (0..15). Every room array is indexed by these.
 enum Room { SECURITY_OFFICE, SERVER_ROOM, NETWORK_CLOSET, BREAK_ROOM,
             ARCHIVE, EXEC_OFFICE, LOBBY, GARAGE, ROOF, VAULT,
             CONF_ROOM, HELP_DESK,
             DATA_CENTER, CISO_OFFICE, LOADING_DOCK, EVIDENCE_LOCKER,   // NEW rooms
             NUM_ROOMS };                                          // 16 rooms
 
-// Each item gets a number (0..13). Every item array is indexed by these.
+// Each item gets a number (0..17). Every item array is indexed by these.
 enum Item { BADGE, LAPTOP, TOKEN, FIREWALL_DISK, VAULT_KEY, PRINTOUT,
             USB_DRIVE, FLASHLIGHT, HEADSET, COFFEE, ENERGY_DRINK,
             SKATEBOARD, MAP, STICKY_NOTE,
@@ -746,7 +746,7 @@ void showRoomItems(const string names[], const int itemLoc[], int current, bool 
         cout << GRAY << "  It is pitch dark. You can't see any items without a light." << RESET << endl;
     } else {
         int found = 0;                                       // how many items we printed
-        for (int i = 0; i < NUM_ITEMS; i++) {                // check all 14 items
+        for (int i = 0; i < NUM_ITEMS; i++) {                // check all 18 items
             if (itemLoc[i] == current) {                     // is this item lying in this room?
                 cout << YELLOW << BOLD << "  >> " << left << setw(20) << names[i]
                      << ITEM_ICON[i] << RESET << endl;
@@ -851,7 +851,7 @@ void showMainMenu() {
     std::cout << '\n'; // Prints an empty line
 }
 
-// Print an item sub-menu HORIZONTALLY: all 14 items, then Back (15) and Exit (0).
+// Print an item sub-menu HORIZONTALLY: all 18 items, then Back (19) and Exit (0).
 // 'title' says what the menu is for (Take / Use / Examine).
 // Items are printed 4 per row; a loop starts a new row after every 4th option.
 void showItemMenu(const string title, const string names[]) {
@@ -863,13 +863,13 @@ void showItemMenu(const string title, const string names[]) {
         printOption(i + 1, names[i], 22);        // menu numbers start at 1, array at 0
         if ((i + 1) % 4 == 0) cout << endl;      // end the row after 4 options
     }
-    printOption(ITEM_MENU_BACK, "BACK", 22);     // 15 = back to main menu
+    printOption(ITEM_MENU_BACK, "BACK", 22);     // 19 = back to main menu
     printOption(MENU_EXIT, "EXIT", 22);          // 0 = exit game
     cout << endl;
 
     /*
        The closing divider goes AFTER the loop, so it prints only once,
-       below the last row (items 13-14, BACK, and EXIT).
+       below the last row (items 17-18, BACK, and EXIT).
     */
     cout << CYAN << BOLD
          << "======================================================================="
@@ -880,9 +880,9 @@ void showItemMenu(const string title, const string names[]) {
 // Returns the item index (0..NUM_ITEMS-1), PICK_BACK, or PICK_EXIT.
 int pickItem(const string title, const string names[]) {
     showItemMenu(title, names);                  // draw the menu
-    int pick = getChoice(ITEM_MENU_BACK);        // ask for 0..15
+    int pick = getChoice(ITEM_MENU_BACK);        // ask for 0..19
     if (pick == 0) return PICK_EXIT;             // 0 = quit the game
-    if (pick == ITEM_MENU_BACK) return PICK_BACK; // 15 = go back
+    if (pick == ITEM_MENU_BACK) return PICK_BACK; // 19 = go back
     return pick - 1;                             // menu number -> array index
 }
 
@@ -913,7 +913,7 @@ string fitText(const string text, int width) {
 
 /*
    countItemsInRoom: how many items are lying in a given room?
-   Loops over all 14 items and counts the ones whose location equals 'room'.
+   Loops over all 18 items and counts the ones whose location equals 'room'.
    Items being carried (IN_INVENTORY) or used up (GONE) never match a room
    number, so they are not counted.
 */
@@ -926,7 +926,7 @@ int countItemsInRoom(const int itemLoc[], int room) {
 
 /*
    showDetailedMap: a bigger, more informative version of showMap().
-   It draws all 12 rooms as boxes in the 3 x 4 grid and shows:
+   It draws all 16 rooms as boxes in the 4 x 4 grid and shows:
      - where you are            (YELLOW box, "YOU ARE HERE")
      - which doors are locked   (RED, "LOCKED", and an 'x' on the doorway)
      - the goal room            (GREEN, "GOAL")
@@ -951,7 +951,7 @@ int countItemsInRoom(const int itemLoc[], int room) {
    Parameters:
      roomName[]  - full room names (used in the "you are in" line)
      itemLoc[]   - where every item is
-     grid        - the 3 x 4 layout of room numbers
+     grid        - the 4 x 4 layout of room numbers
      current     - the room the player is standing in
      movesLeft   - shown in the status line
 */
