@@ -1,5 +1,5 @@
 // ============================================================================
-// Midnight Breach - Choose Your Own Adventure (CSC 134)
+// MidnightBreach_Murder
 // ============================================================================
 // You are a security analyst. An intruder is stealing data from the company
 // network. Collect the laptop, the admin token, and the firewall disk, then
